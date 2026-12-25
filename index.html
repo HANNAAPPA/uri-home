@@ -815,6 +815,10 @@ details.eg-st:not([open]) .chev::after{content:'펼치기 ▾'}
 .hnbar b{color:#c2410c}
 .hnbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#57534e}
 .hn-wrap{max-width:640px;margin:0 auto}
+.hn-seg{display:flex;gap:4px;background:#f5f5f4;border-radius:12px;padding:4px;margin-bottom:12px;position:sticky;top:var(--hn-top,96px);z-index:5}
+.hn-seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 2px;font-size:13px;color:#57534e;cursor:pointer;position:relative}
+.hn-seg button.on{background:#fff;color:#c2410c;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hn-seg button i{position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:#ef4444}
 .fxform input[type=date]{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px;}
 .hn-sec{font-size:15px;font-weight:800;margin:20px 0 10px}
 .hn-bk{border-top:1px solid var(--line);padding:10px 0}
@@ -4270,9 +4274,18 @@ function hnCall(btn,fn,args,ok){
     .withFailureHandler(function(e){ if(btn) btn.disabled=false; alert('저장 실패: '+e.message); });
   r[fn].apply(r,args);
 }
+var HN_SUBS=[['today','🌙 오늘'],['map','🗺 로드맵'],['books','📚 교재'],['coach','🥋 수련']];
+function hnSub(){ var s=''; try{ s=localStorage.getItem('hnSub')||''; }catch(e){} return HN_SUBS.some(function(x){ return x[0]===s; })?s:'today'; }
+function hnGo(s){ try{ localStorage.setItem('hnSub',s); }catch(e){} renderHn(); window.scrollTo(0,0); }
 function renderHn(){
   var box=document.getElementById('pane-hn'); if(!box||!hnO) return;
-  box.innerHTML='<div class="hn-wrap">'+hnTodayHtml()+hnTipsHtml()+hnRadarHtml()+hnMapHtml()+hnBooksHtml()+hnCoachHtml()+'</div>';
+  var s=hnSub(),tips=hnTipsHtml();
+  var nav='<div class="hn-seg">'+HN_SUBS.map(function(x){
+    return '<button class="'+(x[0]===s?'on':'')+'" onclick="hnGo(\''+x[0]+'\')">'+x[1]+(x[0]==='today'&&tips&&s!=='today'?' <i></i>':'')+'</button>';
+  }).join('')+'</div>';
+  var body=s==='map'?hnRadarHtml()+hnMapHtml():s==='books'?hnBooksHtml():s==='coach'?hnCoachHtml():tips+hnTodayHtml();
+  box.innerHTML='<div class="hn-wrap">'+nav+body+'</div>';
+  var hd=document.querySelector('header'); if(hd) box.style.setProperty('--hn-top',(hd.offsetHeight+4)+'px');
 }
 
 // ① 오늘
