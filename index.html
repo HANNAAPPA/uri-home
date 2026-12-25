@@ -816,7 +816,44 @@ details.eg-st:not([open]) .chev::after{content:'펼치기 ▾'}
 .hnbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#57534e}
 .hn-wrap{max-width:640px;margin:0 auto}
 .hn-seg{display:flex;gap:4px;background:#f5f5f4;border-radius:12px;padding:4px;margin-bottom:12px;position:sticky;top:var(--hn-top,96px);z-index:5}
-.hn-seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 2px;font-size:13px;color:#57534e;cursor:pointer;position:relative}
+.hn-card .hn-ch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hn-ch .ar{font-weight:800;font-size:15px}
+.hn-ch .nd{font-size:12px;color:#78716c;background:#f5f5f4;border-radius:6px;padding:2px 7px}
+.hn-did{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.hn-did.on{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:700}
+.hn-pn{font-weight:800;font-size:15px;margin-top:12px;display:flex;align-items:center;gap:6px}
+.hn-sh{margin-left:auto;border:0;background:#f5f5f4;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer}
+.hn-need{font-size:12px;color:#92400e;margin-top:3px}
+.hn-st{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.6}
+.hn-st li{margin:2px 0}
+.hn-ok{font-size:11px;color:#a8a29e;margin-top:8px}
+.hn-let{display:flex;gap:14px;align-items:center;background:#eff6ff;border-radius:14px;padding:12px 14px;margin-top:10px}
+.hn-let>b{font-size:54px;line-height:1;color:#1d4ed8;font-family:Georgia,serif;min-width:48px;text-align:center}
+.hn-let .snd{font-size:18px;font-weight:800;color:#1e3a8a}
+.hn-let .wd{font-size:15px;margin-top:2px}
+.hn-let small{display:block;color:#64748b;font-size:12px;margin-top:2px}
+.hn-chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.hn-chips button{min-width:32px;border:1px solid #bfdbfe;background:#fff;border-radius:8px;padding:4px 8px;font-size:15px;font-family:Georgia,serif;cursor:pointer}
+.hn-chips button.on{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.hn-chips button.add{font-family:inherit;font-size:12px;color:#1d4ed8;border-style:dashed}
+.hn-calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hn-calh button{border:0;background:#f5f5f4;border-radius:8px;padding:6px 12px;cursor:pointer}
+.hn-calh button:disabled{opacity:.3}
+.hn-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.hn-cal .dw{text-align:center;font-size:11px;color:#a8a29e;padding:2px 0}
+.hn-cal .c{min-height:48px;border-radius:8px;background:#fafaf9;padding:4px 2px;text-align:center;cursor:pointer}
+.hn-cal .c span{font-size:12px;color:#57534e}
+.hn-cal .c.any{background:#f0fdf4}
+.hn-cal .c.td{outline:2px solid #f97316}
+.hn-cal .c.fu{opacity:.35;cursor:default}
+.hn-cal .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:3px}
+.hn-cal .dots i,.hn-leg i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.hn-leg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:12px;color:#57534e;margin-top:10px}
+.hn-leg i{margin-right:3px}
+.hn-dtg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hn-dtg button{padding:14px 6px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14px;cursor:pointer}
+.hn-dtg button.on{color:#fff;font-weight:700}
+.hn-seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 1px;font-size:12px;color:#57534e;cursor:pointer;position:relative}
 .hn-seg button.on{background:#fff;color:#c2410c;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .hn-seg button i{position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:#ef4444}
 .fxform input[type=date]{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px;}
@@ -4268,13 +4305,13 @@ function loadHn(){
     .withFailureHandler(function(e){ document.getElementById('pane-hn').innerHTML='<div class="state">조회 실패: '+esc(e.message)+'</div>'; busy(false); })
     .hn_data();
 }
-function hnCall(btn,fn,args,ok){
+function hnCall(btn,fn,args,ok,after){
   if(btn){ btn.disabled=true; }
-  var r=google.script.run.withSuccessHandler(function(d){ hnO=d; closeAsk(); renderHn(); if(ok) toast2(ok); })
+  var r=google.script.run.withSuccessHandler(function(d){ hnO=d; closeAsk(); renderHn(); if(ok) toast2(ok); if(after) after(); })
     .withFailureHandler(function(e){ if(btn) btn.disabled=false; alert('저장 실패: '+e.message); });
   r[fn].apply(r,args);
 }
-var HN_SUBS=[['today','🌙 오늘'],['map','🗺 로드맵'],['books','📚 교재'],['coach','🥋 수련']];
+var HN_SUBS=[['today','🌙 오늘'],['cal','📅 달력'],['map','🗺 로드맵'],['books','📚 교재'],['coach','🥋 수련']];
 function hnSub(){ var s=''; try{ s=localStorage.getItem('hnSub')||''; }catch(e){} return HN_SUBS.some(function(x){ return x[0]===s; })?s:'today'; }
 function hnGo(s){ try{ localStorage.setItem('hnSub',s); }catch(e){} renderHn(); window.scrollTo(0,0); }
 function renderHn(){
@@ -4283,16 +4320,63 @@ function renderHn(){
   var nav='<div class="hn-seg">'+HN_SUBS.map(function(x){
     return '<button class="'+(x[0]===s?'on':'')+'" onclick="hnGo(\''+x[0]+'\')">'+x[1]+(x[0]==='today'&&tips&&s!=='today'?' <i></i>':'')+'</button>';
   }).join('')+'</div>';
-  var body=s==='map'?hnRadarHtml()+hnMapHtml():s==='books'?hnBooksHtml():s==='coach'?hnCoachHtml():tips+hnTodayHtml();
+  var body=s==='cal'?hnCalHtml():s==='map'?hnRadarHtml()+hnMapHtml():s==='books'?hnBooksHtml():s==='coach'?hnCoachHtml():tips+hnTodayHtml();
   box.innerHTML='<div class="hn-wrap">'+nav+body+'</div>';
   var hd=document.querySelector('header'); if(hd) box.style.setProperty('--hn-top',(hd.offsetHeight+4)+'px');
 }
 
 // ① 오늘
+var HN_CLR={calc:'#f97316',think:'#8b5cf6',eng:'#3b82f6',sci:'#10b981'},HN_DC={calc:'c',think:'t',eng:'e',sci:'s'};
+var hnSalt={},hnLetSel=null,hnCalM='';
+function hnPlay(x){ return typeof x==='string'?{n:x,s:[]}:x; }
+function hnDid(d,k){ return ((hnO.did||{})[d]||'').indexOf(HN_DC[k])>=0; }
+function hnBookLogs(d,k){
+  return hnO.st.log.filter(function(l){ if(l.d!==d) return false; var b=hnO.st.books.filter(function(x){ return x.id===l.b; })[0]; return b&&(!k||b.area===k); });
+}
+function hnDone(d,k){ return hnDid(d,k)||hnBookLogs(d,k).length>0; }
+function hnDayN(){ return Math.floor(Date.now()/86400000); }
+function hnShuffle(k){ hnSalt[k]=(hnSalt[k]||0)+1; renderHn(); }
+function hnOrder(){
+  var ks=['calc','think','eng','sci'];
+  return ks.filter(function(k){ return hnStudyToday(k); }).concat(ks.filter(function(k){ return !hnStudyToday(k); }));
+}
+// 🔤 오늘의 글자: 연 글자(lt개) 중 하루 하나씩 돌아가며. 칩을 누르면 그 글자를 본다
+function hnLetHtml(){
+  var L=hnO.map.letters||[],lt=Math.min(L.length,hnO.st.lt||6); if(!L.length) return '';
+  var i=hnLetSel!=null&&hnLetSel<lt?hnLetSel:hnDayN()%lt,x=L[i];
+  var h='<div class="hn-let"><b>'+esc(x.c)+'</b><div><div class="snd">'+esc(x.s)+'</div><div class="wd">'+x.w.map(esc).join(' · ')+'</div>'+
+    (x.h?'<small>'+esc(x.h)+'</small>':'')+'</div></div><div class="hn-chips">';
+  for(var j=0;j<lt;j++) h+='<button class="'+(j===i?'on':'')+'" onclick="hnLetSel='+j+';renderHn()">'+esc(L[j].c)+'</button>';
+  if(lt<L.length) h+='<button class="add" onclick="hnCall(this,\'hn_setLt\',['+(lt+1)+'],\''+esc(L[lt].c)+' 를 열었어요\')">＋ '+esc(L[lt].c)+'</button>';
+  return h+'</div><div class="hn-sm">글자 이름(에스) 말고 <b>소리</b>(스—)로. 앞 글자들을 다 알면 ＋ 로 다음 글자를 연다</div>';
+}
+function hnCardHtml(k,salt){
+  var t=hnToday(),A=hnArea(k),n=hnCur(k); if(!n) return '';
+  var on=hnDid(t,k),bl=hnBookLogs(t,k).length;
+  var h='<div class="rc hn-card" style="border-top:4px solid '+HN_CLR[k]+'"><div class="hn-ch"><span class="ar">'+A.icon+' '+A.name+'</span>'+
+    '<span class="nd">'+esc(n.t)+'</span><button class="hn-did'+(on||bl?' on':'')+'" onclick="hnCall(this,\'hn_did\',[\''+t+'\',\''+k+'\','+(!on)+'],\''+(on?'체크를 풀었어요':'했어요 ✓')+'\')">'+
+    (on||bl?'✓ 했어요':'했어요?')+'</button></div>';
+  if(k==='eng'&&(n.id==='E2'||n.id==='E3')) h+=hnLetHtml();
+  if(n.play.length){
+    var p=hnPlay(hnPick(n.play,salt+(hnSalt[k]||0)));
+    h+='<div class="hn-pn">🎲 '+esc(p.n)+(n.play.length>1?'<button class="hn-sh" onclick="hnShuffle(\''+k+'\')">🔀 다른 놀이</button>':'')+'</div>';
+    if(p.need) h+='<div class="hn-need">준비 · '+esc(p.need)+'</div>';
+    if(p.s&&p.s.length) h+='<ol class="hn-st">'+p.s.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol>';
+  } else h+='<div class="hn-sm" style="margin-top:6px">목표 · '+esc(n.ok)+'</div>';
+  if(n.q.length) h+='<div class="hn-q"><small>💬 한 칸 위 질문</small>'+esc(hnPick(n.q,salt+(hnSalt[k]||0)))+'</div>';
+  h+='<div class="hn-ok">넘어가는 기준 · '+esc(n.ok)+'</div>';
+  return h+'</div>';
+}
 function hnTodayHtml(){
-  var t=hnToday(),dow=new Date().getDay(),h='<div class="rc"><h3>🌙 오늘 저녁</h3>';
-  var act=hnActive();
-  if(!act.length) h+='<div class="hn-sm" style="margin-top:6px">진행 중인 교재가 없어요. 아래 📚 교재에서 시작하세요.</div>';
+  var dow=new Date().getDay(),act=hnActive(),h='';
+  if(act.length) h+=hnSheetHtml(act);
+  else h+='<div class="rc hn-sm">진행 중인 문제지가 없어요. 📚 교재 칸에서 시작하세요.</div>';
+  if(dow===0||dow===6) h+='<div class="hn-sm" style="margin:0 0 10px 4px">주말은 쉼. 놀이 하나에 질문 하나만.</div>';
+  hnOrder().forEach(function(k,i){ h+=hnCardHtml(k,i+1); });
+  return h;
+}
+function hnSheetHtml(act){
+  var h='<div class="rc"><h3>📖 오늘 문제지</h3>';
   act.forEach(function(b){
     var l=hnLogged(b),qt=hnQuota(b),A=hnArea(b.area),today=hnStudyToday(b.area);
     var to=Math.min(b.pages,b.done+qt.q);
@@ -4304,14 +4388,45 @@ function hnTodayHtml(){
         return '<button class="'+(l&&l.f===f?'on':'')+'" onclick="hnFeel(this,\''+b.id+'\',\''+f+'\')">'+HN_FEEL[f]+'</button>';
       }).join('')+'<input type="number" inputmode="numeric" id="hnPg_'+b.id+'" placeholder="'+(A.days.length?to+'쪽':'몇 쪽')+'"></div></div>';
   });
-  if(dow===0||dow===6) h+='<div class="hn-sm" style="margin-top:8px">주말은 쉼. 책·몸놀이에 질문 하나만.</div>';
-  h+='<div class="hn-q"><small>🔬 한 칸 위 질문 ('+esc(hnCur('sci').t)+')</small>'+esc(hnTodayQ())+'</div>';
-  [['calc',1],['eng',2],['think',3]].forEach(function(p){
-    var n=hnCur(p[0]); if(!n||!n.play.length) return;
-    h+='<div class="hn-q" style="background:#f0fdf4"><small>'+hnArea(p[0]).icon+' 놀이로 다지기 ('+esc(n.t)+')</small>'+esc(hnPick(n.play,p[1]))+'</div>';
-  });
-  h+='<div class="hn-sm" style="margin-top:8px">기록은 선택이에요. 누르면 진도·분량이 맞춰지고, 쪽수를 비우면 오늘 분량만큼 한 걸로 쳐요.</div>';
+  h+='<div class="hn-sm" style="margin-top:8px">기록은 선택이에요. 누르면 진도·분량이 맞춰지고 달력에도 체크돼요. 쪽수를 비우면 오늘 분량만큼 한 걸로 쳐요.</div>';
   return h+'</div>';
+}
+
+// 📅 달력: 영역별 색 점. 날짜를 누르면 그날 한 것을 체크·해제
+function hnCalHtml(){
+  var t=hnToday(),m=hnCalM||t.slice(0,7),y=+m.slice(0,4),mo=+m.slice(5,7);
+  var nd=new Date(y,mo,0).getDate(),pad=new Date(y,mo-1,1).getDay(),ks=['calc','think','eng','sci'],cnt={},days=0;
+  ks.forEach(function(k){ cnt[k]=0; });
+  var h='<div class="rc"><div class="hn-calh"><button onclick="hnCalGo(-1)">◀</button><b>'+y+'년 '+mo+'월</b><button onclick="hnCalGo(1)"'+(m>=t.slice(0,7)?' disabled':'')+'>▶</button></div>'+
+    '<div class="hn-cal">'+DOW.map(function(d){ return '<div class="dw">'+d+'</div>'; }).join('');
+  for(var i=0;i<pad;i++) h+='<div></div>';
+  for(var d=1;d<=nd;d++){
+    var key=m+'-'+p2(d),fut=key>t,any=false,dots='';
+    ks.forEach(function(k){ if(!fut&&hnDone(key,k)){ any=true; cnt[k]++; dots+='<i style="background:'+HN_CLR[k]+'"></i>'; } });
+    if(any) days++;
+    h+='<div class="c'+(key===t?' td':'')+(fut?' fu':'')+(any?' any':'')+'"'+(fut?'':' onclick="hnDayPop(\''+key+'\')"')+'><span>'+d+'</span><div class="dots">'+dots+'</div></div>';
+  }
+  h+='</div><div class="hn-leg">'+ks.map(function(k){ var A=hnArea(k); return '<span><i style="background:'+HN_CLR[k]+'"></i>'+A.name+' '+cnt[k]+'</span>'; }).join('')+'</div>'+
+    '<div class="hn-sm" style="text-align:center;margin-top:6px">이번 달 <b>'+days+'일</b> 했어요 · 날짜를 누르면 체크</div></div>';
+  return h;
+}
+function hnCalGo(n){
+  var m=hnCalM||hnToday().slice(0,7),d=new Date(+m.slice(0,4),+m.slice(5,7)-1+n,1);
+  hnCalM=d.getFullYear()+'-'+p2(d.getMonth()+1); renderHn();
+}
+function hnDayPop(d){
+  var dt=new Date(d+'T00:00'),b='<div class="hn-dtg">';
+  ['calc','think','eng','sci'].forEach(function(k){
+    var A=hnArea(k),on=hnDid(d,k);
+    b+='<button class="'+(on?'on':'')+'" style="'+(on?'background:'+HN_CLR[k]+';border-color:'+HN_CLR[k]:'')+'" onclick="hnCall(this,\'hn_did\',[\''+d+'\',\''+k+'\','+(!on)+'],\'\',function(){ hnDayPop(\''+d+'\'); })">'+A.icon+' '+A.name+(on?' ✓':'')+'</button>';
+  });
+  b+='</div>';
+  var bl=hnBookLogs(d);
+  if(bl.length) b+='<div style="margin-top:10px;font-size:13px"><b>📖 문제지</b>'+bl.map(function(l){
+    var x=hnO.st.books.filter(function(v){ return v.id===l.b; })[0];
+    return '<div class="hn-sm" style="margin-top:3px">'+esc(x.name)+' · '+HN_FEEL[l.f]+(l.pg?' · '+l.pg+'쪽까지':'')+'</div>';
+  }).join('')+'</div>';
+  hnPop('📅 '+(dt.getMonth()+1)+'월 '+dt.getDate()+'일 ('+DOW[dt.getDay()]+')',b+'<div class="hn-sm" style="margin-top:10px">누르면 체크 / 해제. 문제지를 기록한 날은 자동으로 점이 찍혀요.</div>','');
 }
 function hnFeel(btn,id,f){
   var b=hnO.st.books.filter(function(x){ return x.id===id; })[0],inp=document.getElementById('hnPg_'+id);
@@ -4378,7 +4493,7 @@ function hnMapHtml(){
     var ci=hnIdx(a.k,hnO.st.cur[a.k]);
     h+='<div class="hn-area"><h4>'+a.icon+' '+a.name+'</h4>'+hnNodes(a.k).map(function(n,i){
       var cls=i<ci?'done':i===ci?'cur':'',dot=i<ci?'✔':i===ci?'●':'○';
-      return '<div class="hn-nd '+cls+'" onclick="hnNodePop(\''+a.k+'\','+i+')"><span class="dot">'+dot+'</span><span>'+n.id+' '+esc(n.t)+
+      return '<div class="hn-nd '+cls+'" onclick="hnNodePop(\''+a.k+'\','+i+')"><span class="dot">'+dot+'</span><span>'+esc(n.t)+
         (i===ci?' <small style="color:#c2410c">← 지금 한 칸 위</small>':'')+'</span><span class="w">'+esc(n.when)+'</span></div>';
     }).join('')+'</div>';
   });
@@ -4395,9 +4510,11 @@ function hnPop(title,body,btns){
 function hnNodePop(k,i){
   var n=hnNodes(k)[i],ci=hnIdx(k,hnO.st.cur[k]);
   var b='<div style="font-size:14px;line-height:1.6"><div><b>넘어가는 기준</b><br>'+esc(n.ok)+'</div><div class="hn-sm">목표 시기 '+esc(n.when)+'</div>'+
-    (n.play.length?'<div style="margin-top:8px"><b>놀이</b><br>'+n.play.map(function(x){ return '· '+esc(x); }).join('<br>')+'</div>':'')+
+    (n.play.length?'<div style="margin-top:8px"><b>놀이</b>'+n.play.map(function(x){ var p=hnPlay(x);
+      return '<div style="margin-top:4px">· <b>'+esc(p.n)+'</b>'+(p.need?' <span class="hn-sm">('+esc(p.need)+')</span>':'')+
+        (p.s&&p.s.length?'<ol class="hn-st">'+p.s.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ol>':'')+'</div>'; }).join('')+'</div>':'')+
     (n.q.length?'<div style="margin-top:8px"><b>한 칸 위 질문</b><br>'+n.q.map(function(x){ return '· '+esc(x); }).join('<br>')+'</div>':'')+'</div>';
-  hnPop(hnArea(k).icon+' '+n.id+' '+esc(n.t),b,i===ci?'':
+  hnPop(hnArea(k).icon+' '+esc(n.t),b,i===ci?'':
     '<button class="blue" onclick="hnCall(this,\'hn_setCur\',[\''+k+'\',\''+n.id+'\'],\'지금 마디를 바꿨어요\')">여기를 지금 한 칸 위로</button>');
 }
 
