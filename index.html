@@ -811,6 +811,37 @@ details.eg-st:not([open]) .chev::after{content:'펼치기 ▾'}
 .im-area{display:grid;grid-template-columns:90px 1fr 54px;gap:6px 10px;align-items:center;font-size:13px}
 .im-area .bt{height:12px;border-radius:6px;background:#e5e7eb;overflow:hidden;display:flex}
 .im-area .bt i{display:block;height:100%}
+.hnbar{display:flex;align-items:center;gap:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin-bottom:12px;cursor:pointer;font-size:14px}
+.hnbar b{color:#c2410c}
+.hnbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#57534e}
+.hn-wrap{max-width:640px;margin:0 auto}
+.fxform input[type=date]{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px;}
+.hn-sec{font-size:15px;font-weight:800;margin:20px 0 10px}
+.hn-bk{border-top:1px solid var(--line);padding:10px 0}
+.hn-bk:first-of-type{border-top:0}
+.hn-bk .nm{font-weight:700;font-size:14px}
+.hn-bk .sub{font-size:12px;color:#78716c;margin-top:2px}
+.hn-bar{height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;margin-top:6px}
+.hn-bar i{display:block;height:100%;background:#f97316}
+.hn-fb{display:flex;gap:6px;margin-top:8px;align-items:center}
+.hn-fb button{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:14px;cursor:pointer}
+.hn-fb button.on{background:#ffedd5;border-color:#f97316;font-weight:700}
+.hn-fb input{width:74px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
+.hn-q{background:#fffbeb;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;line-height:1.5}
+.hn-q small{display:block;color:#a16207;font-size:11px;font-weight:700;margin-bottom:2px}
+.hn-tip{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:10px}
+.hn-tip .askbtn{margin-top:8px}
+.hn-area h4{font-size:14px;margin:14px 0 6px}
+.hn-nd{display:flex;gap:8px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer;font-size:13px}
+.hn-nd .dot{flex:0 0 20px;text-align:center}
+.hn-nd .w{margin-left:auto;font-size:11px;color:#a8a29e;white-space:nowrap}
+.hn-nd.done{color:#a8a29e}
+.hn-nd.cur{background:#ffedd5;font-weight:700}
+.hn-alt{font-size:12px;color:#78716c;margin-top:6px;line-height:1.6}
+.hn-coach{font-size:13px;line-height:1.55;padding:6px 0;border-top:1px solid var(--line)}
+.hn-coach:first-of-type{border-top:0}
+.hn-sm{font-size:12px;color:#78716c}
+.hn-btn{border:1px solid #f97316;color:#c2410c;background:#fff;border-radius:9px;padding:7px 12px;font-size:13px;cursor:pointer}
 /* 아이폰은 16px 미만 입력칸을 누르면 화면을 확대한다 */
 @media(pointer:coarse){input,select,textarea{font-size:16px !important;}.daypop{max-height:85dvh;}.dpadd input[type=time]{width:104px;}}
 </style></head>
@@ -823,6 +854,7 @@ details.eg-st:not([open]) .chev::after{content:'펼치기 ▾'}
   </div>
   <div class="tabs">
     <button class="tab on" data-tab="home" onclick="switchTab('home')">🏠 홈</button>
+    <button class="tab" data-tab="hn" onclick="switchTab('hn')">🧒 한나</button>
     <button class="tab" data-tab="pf" onclick="switchTab('pf')">📈 포트폴리오</button>
     <button class="tab" data-tab="estate" onclick="switchTab('estate')">🏢 부동산</button>
     <button class="tab" data-tab="im" onclick="switchTab('im')">📐 임용</button>
@@ -840,18 +872,19 @@ details.eg-st:not([open]) .chev::after{content:'펼치기 ▾'}
   <div class="pane" id="pane-pf"><div class="state">불러오는 중…</div></div>
   <div class="pane" id="pane-eng"><div class="state">불러오는 중…</div></div>
   <div class="pane" id="pane-im"><div class="state">불러오는 중…</div></div>
+  <div class="pane" id="pane-hn"><div class="state">불러오는 중…</div></div>
 </div>
 
 <script>
 var DOW=["일","월","화","수","목","금","토"];
-var loaded={home:false,kids:false,child:false,estate:false,pf:false,eng:false,im:false};
+var loaded={home:false,kids:false,child:false,estate:false,pf:false,eng:false,im:false,hn:false};
 var current="home";
 function p2(n){return ('0'+n).slice(-2);}
 
 function switchTab(t){
   current=t;
   if(t!=="eng"&&typeof egStop==="function") egStop();
-  ["home","kids","child","trip","estate","pf","eng","im"].forEach(function(k){
+  ["home","kids","child","trip","estate","pf","eng","im","hn"].forEach(function(k){
     document.getElementById("pane-"+k).classList.toggle("on",k===t);
   });
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t);});
@@ -868,6 +901,7 @@ function loadTab(t){
   else if(t==="pf") loadPf();
   else if(t==="eng") loadEng();
   else if(t==="im") loadIm();
+  else if(t==="hn") loadHn();
 }
 function busy(on){var b=document.getElementById("refresh");b.disabled=on;b.textContent=on?"조회 중…":"새로고침";}
 
@@ -937,7 +971,8 @@ function renderHome(d){
       '<div class="memobar"><button onclick="saveMemoNow(this)">저장</button>'+
       '<span class="mt" id="memoAt">'+(d.memo.at?'마지막 저장 '+d.memo.at:'')+'</span></div></div>'+
     '<div class="rc ddsec">'+ddSecInner(d.anniversaries)+'</div>';
-  document.getElementById("pane-home").innerHTML=imHomeBar(d.im,d.today)+
+  if(d.hn) hnO=d.hn;
+  document.getElementById("pane-home").innerHTML=imHomeBar(d.im,d.today)+hnHomeBar()+
     '<div class="homegrid"><div class="homeleft">'+calHtml(d.today)+
     '<div class="rc" id="fxCard"></div><div class="rc" id="kdCard"></div></div>'+
     '<div class="homeright">'+right+'</div></div>';
@@ -4187,6 +4222,221 @@ function imMark(id,s){
     renderIm();
     if(s) toast2(s==='o'?'좋아요 👍':s==='h'?'5일 뒤 다시 풀기에 나와요':'2일 뒤 다시 풀기에 나와요');
   }).withFailureHandler(function(e){ toast2('저장 실패: '+e.message); }).im_mark(id,s,sc);
+}
+
+/* ── 🧒 한나 — 로드맵·교재 진도·질문 사다리. 내용은 서버 HnSeed.gs(HN_MAP), 상태는 hnO.st ── */
+var hnO=null;
+var HN_FEEL={e:'😊 쉬움',o:'🙂 딱',h:'😣 어려움'};
+function hnToday(){ var t=new Date(); return t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate()); }
+function hnAdd(s,n){ var d=new Date(s+'T00:00'); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); }
+function hnArea(k){ return hnO.map.areas.filter(function(a){ return a.k===k; })[0]; }
+function hnNodes(k){ return hnO.map.nodes[k]||[]; }
+function hnIdx(k,id){ var ns=hnNodes(k); for(var i=0;i<ns.length;i++) if(ns[i].id===id) return i; return 0; }
+function hnCur(k){ return hnNodes(k)[hnIdx(k,hnO.st.cur[k])]; }
+function hnDays(k,from,to){
+  var days=hnArea(k).days,n=0,d=from;
+  while(d<=to&&n<400){ if(days.indexOf(new Date(d+'T00:00').getDay())>=0) n++; d=hnAdd(d,1); }
+  return n;
+}
+function hnStudyToday(k){ return hnArea(k).days.indexOf(new Date().getDay())>=0; }
+function hnLogged(b){ var t=hnToday(); return hnO.st.log.filter(function(l){ return l.b===b.id&&l.d===t; })[0]; }
+function hnActive(){ return hnO.st.books.filter(function(b){ return !b.fin; }); }
+// 하루 분량 = 남은 쪽 ÷ 남은 공부일(오늘 기록했으면 내일부터). 밀려도 빚은 없고 분량만 바뀐다
+function hnQuota(b){
+  var t=hnToday(),from=hnLogged(b)?hnAdd(t,1):t,left=b.pages-b.done,days=hnDays(b.area,from,b.end);
+  var orig=Math.ceil(b.pages/Math.max(1,hnDays(b.area,b.start,b.end)));
+  return { q:days?Math.ceil(left/days):left, days:days, orig:orig, left:left };
+}
+function hnPick(arr,salt){ if(!arr||!arr.length) return ''; var n=Math.floor(Date.now()/86400000)+(salt||0); return arr[n%arr.length]; }
+function hnTodayQ(){ var n=hnCur('sci'); return n?hnPick(n.q):''; }
+
+function hnHomeBar(){
+  if(!hnO) return '';
+  var act=hnActive().filter(function(b){ return hnStudyToday(b.area); }),txt;
+  if(act.length) txt=act.map(function(b){ var l=hnLogged(b); return esc(b.name)+(l?' ✓':' '+hnQuota(b).q+'쪽'); }).join(' · ');
+  else if(!hnO.st.books.length) txt='교재를 시작해 주세요';
+  else txt=new Date().getDay()%6===0?'쉬는 날 · 질문 하나만':'오늘 문제지 없음';
+  return '<div class="hnbar" onclick="switchTab(\'hn\')">🧒 <b>한나</b><span>'+txt+' · '+esc(hnTodayQ())+'</span></div>';
+}
+function loadHn(){
+  busy(true);
+  google.script.run.withSuccessHandler(function(d){ hnO=d; loaded.hn=true; renderHn(); busy(false); })
+    .withFailureHandler(function(e){ document.getElementById('pane-hn').innerHTML='<div class="state">조회 실패: '+esc(e.message)+'</div>'; busy(false); })
+    .hn_data();
+}
+function hnCall(btn,fn,args,ok){
+  if(btn){ btn.disabled=true; }
+  var r=google.script.run.withSuccessHandler(function(d){ hnO=d; closeAsk(); renderHn(); if(ok) toast2(ok); })
+    .withFailureHandler(function(e){ if(btn) btn.disabled=false; alert('저장 실패: '+e.message); });
+  r[fn].apply(r,args);
+}
+function renderHn(){
+  var box=document.getElementById('pane-hn'); if(!box||!hnO) return;
+  box.innerHTML='<div class="hn-wrap">'+hnTodayHtml()+hnTipsHtml()+hnRadarHtml()+hnMapHtml()+hnBooksHtml()+hnCoachHtml()+'</div>';
+}
+
+// ① 오늘
+function hnTodayHtml(){
+  var t=hnToday(),dow=new Date().getDay(),h='<div class="rc"><h3>🌙 오늘 저녁</h3>';
+  var act=hnActive();
+  if(!act.length) h+='<div class="hn-sm" style="margin-top:6px">진행 중인 교재가 없어요. 아래 📚 교재에서 시작하세요.</div>';
+  act.forEach(function(b){
+    var l=hnLogged(b),qt=hnQuota(b),A=hnArea(b.area),today=hnStudyToday(b.area);
+    var to=Math.min(b.pages,b.done+qt.q);
+    h+='<div class="hn-bk"><div class="nm">'+A.icon+' '+esc(b.name)+'</div><div class="sub">'+
+      (l?'오늘 기록했어요 · '+HN_FEEL[l.f]+(l.pg?' · '+l.pg+'쪽까지':''):
+        !A.days.length?'진도 '+b.done+'/'+b.pages+'쪽':
+        today?'오늘 <b>'+(b.done+1)+'~'+to+'쪽</b> ('+qt.q+'쪽)':'오늘은 '+A.name+' 쉬는 요일 · 해도 돼요')+'</div>'+
+      '<div class="hn-fb">'+['e','o','h'].map(function(f){
+        return '<button class="'+(l&&l.f===f?'on':'')+'" onclick="hnFeel(this,\''+b.id+'\',\''+f+'\')">'+HN_FEEL[f]+'</button>';
+      }).join('')+'<input type="number" inputmode="numeric" id="hnPg_'+b.id+'" placeholder="'+(A.days.length?to+'쪽':'몇 쪽')+'"></div></div>';
+  });
+  if(dow===0||dow===6) h+='<div class="hn-sm" style="margin-top:8px">주말은 쉼. 책·몸놀이에 질문 하나만.</div>';
+  h+='<div class="hn-q"><small>🔬 한 칸 위 질문 ('+esc(hnCur('sci').t)+')</small>'+esc(hnTodayQ())+'</div>';
+  [['calc',1],['eng',2],['think',3]].forEach(function(p){
+    var n=hnCur(p[0]); if(!n||!n.play.length) return;
+    h+='<div class="hn-q" style="background:#f0fdf4"><small>'+hnArea(p[0]).icon+' 놀이로 다지기 ('+esc(n.t)+')</small>'+esc(hnPick(n.play,p[1]))+'</div>';
+  });
+  h+='<div class="hn-sm" style="margin-top:8px">기록은 선택이에요. 누르면 진도·분량이 맞춰지고, 쪽수를 비우면 오늘 분량만큼 한 걸로 쳐요.</div>';
+  return h+'</div>';
+}
+function hnFeel(btn,id,f){
+  var b=hnO.st.books.filter(function(x){ return x.id===id; })[0],inp=document.getElementById('hnPg_'+id);
+  var pg=+(inp&&inp.value)||Math.min(b.pages,b.done+hnQuota(b).q);
+  if((hnLogged(b)||!hnArea(b.area).days.length)&&!(inp&&inp.value)) pg=b.done;
+  hnCall(btn,'hn_log',[{b:id,f:f,pg:pg}],'기록했어요');
+}
+
+// ② 알림: 숙달(쉬움 3번 → 다음 마디) · 막힘(어려움 2번 → 놀이로 한 칸 아래) · 밀림
+function hnTipsHtml(){
+  var h='';
+  ['calc','think'].forEach(function(k){
+    var ids=hnO.st.books.filter(function(b){ return b.area===k; }).map(function(b){ return b.id; });
+    var lg=hnO.st.log.filter(function(l){ return ids.indexOf(l.b)>=0; });
+    var i=hnIdx(k,hnO.st.cur[k]),ns=hnNodes(k),A=hnArea(k);
+    var last3=lg.slice(-3),last2=lg.slice(-2);
+    if(last3.length===3&&last3.every(function(l){ return l.f==='e'; })&&ns[i+1]){
+      h+='<div class="hn-tip">'+A.icon+' '+A.name+': <b>쉬움이 3번</b> 이어졌어요. 「'+esc(ns[i].t)+'」은 넘어가도 될 것 같아요.'+
+        '<div class="askbtn"><button class="blue" onclick="hnCall(this,\'hn_setCur\',[\''+k+'\',\''+ns[i+1].id+'\'],\'다음 마디로 옮겼어요\')">다음 마디 「'+esc(ns[i+1].t)+'」로</button></div></div>';
+    } else if(last2.length===2&&last2.every(function(l){ return l.f==='h'; })){
+      var low=ns[Math.max(0,i-1)];
+      h+='<div class="hn-tip">'+A.icon+' '+A.name+': <b>어려움이 2번</b>이에요. 문제지를 반복하지 말고 이번 주는 놀이로 한 칸 아래를 다져요: '+
+        esc(hnPick(low.play.length?low.play:ns[i].play))+'</div>';
+    }
+  });
+  hnActive().forEach(function(b){
+    if(!hnArea(b.area).days.length) return;
+    var qt=hnQuota(b),key='hnSlip:'+b.id,hide='';
+    try{ hide=localStorage.getItem(key)||''; }catch(e){}
+    if(hide>=hnToday()) return;
+    var over=qt.days<1&&qt.left>0, slip=qt.orig>0&&qt.q>=Math.max(qt.orig+1,qt.orig*1.5);
+    if(!over&&!slip) return;
+    h+='<div class="hn-tip">📚 <b>'+esc(b.name)+'</b>: '+(over?'끝낼 날('+b.end.slice(5)+')이 지났어요.':
+      '계획보다 밀렸어요. 하루 '+qt.orig+'쪽 → '+qt.q+'쪽.')+' 어떻게 할까요?'+
+      '<div class="askbtn">'+(over?'':'<button onclick="hnSlipKeep(\''+b.id+'\')">분량 늘리기</button>')+
+      '<button class="blue" onclick="hnCall(this,\'hn_bookEdit\',[{id:\''+b.id+'\',end:\''+hnAdd(b.end<hnToday()?hnToday():b.end,14)+'\'}],\'2주 미뤘어요\')">끝낼 날 2주 미루기</button></div></div>';
+  });
+  return h;
+}
+function hnSlipKeep(id){ try{ localStorage.setItem('hnSlip:'+id,hnAdd(hnToday(),14)); }catch(e){} renderHn(); }
+
+// ③ 레이더: 마디 위치(0~1) — 지금 vs 4주 전
+function hnPosAt(k,date){
+  var id=hnO.start[k]; (hnO.st.hist||[]).forEach(function(x){ if(x.a===k&&x.d<=date) id=x.id; });
+  var n=hnNodes(k).length; return n>1?hnIdx(k,id)/(n-1):0;
+}
+function hnRadarHtml(){
+  var A=hnO.map.areas,cx=150,cy=125,R=92,ago=hnAdd(hnToday(),-28);
+  function pt(i,v){ var a=-Math.PI/2+i*2*Math.PI/A.length; return [cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v]; }
+  function poly(vs){ return vs.map(function(v,i){ return pt(i,Math.max(.06,v)).map(function(x){ return x.toFixed(1); }).join(','); }).join(' '); }
+  var s='<svg viewBox="0 0 300 250" style="width:100%;max-width:340px;display:block;margin:0 auto">';
+  [.25,.5,.75,1].forEach(function(g){ s+='<polygon points="'+poly(A.map(function(){ return g; }))+'" fill="none" stroke="#e7e5e4"/>'; });
+  A.forEach(function(a,i){ var p=pt(i,1),q=pt(i,1.2); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#e7e5e4"/>'+
+    '<text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="middle" font-size="12" fill="#57534e">'+a.icon+' '+a.name+'</text>'; });
+  s+='<polygon points="'+poly(A.map(function(a){ return hnPosAt(a.k,ago); }))+'" fill="#d6d3d1" fill-opacity=".35" stroke="#a8a29e" stroke-dasharray="4 3"/>';
+  s+='<polygon points="'+poly(A.map(function(a){ return hnPosAt(a.k,'9999'); }))+'" fill="#f97316" fill-opacity=".25" stroke="#f97316" stroke-width="2"/></svg>';
+  return '<div class="rc"><h3>🧭 지도 위 위치</h3>'+s+'<div class="hn-sm" style="text-align:center">주황 = 지금 · 점선 = 4주 전. 바깥으로 갈수록 초등 입학 기준 끝 마디</div></div>';
+}
+
+// ④ 로드맵
+function hnMapHtml(){
+  var h='<div class="rc"><h3>🗺 로드맵 <span class="hn-sm">· 마디를 누르면 자세히</span></h3>';
+  hnO.map.areas.forEach(function(a){
+    var ci=hnIdx(a.k,hnO.st.cur[a.k]);
+    h+='<div class="hn-area"><h4>'+a.icon+' '+a.name+'</h4>'+hnNodes(a.k).map(function(n,i){
+      var cls=i<ci?'done':i===ci?'cur':'',dot=i<ci?'✔':i===ci?'●':'○';
+      return '<div class="hn-nd '+cls+'" onclick="hnNodePop(\''+a.k+'\','+i+')"><span class="dot">'+dot+'</span><span>'+n.id+' '+esc(n.t)+
+        (i===ci?' <small style="color:#c2410c">← 지금 한 칸 위</small>':'')+'</span><span class="w">'+esc(n.when)+'</span></div>';
+    }).join('')+'</div>';
+  });
+  return h+'</div>';
+}
+function hnPop(title,body,btns){
+  closeAsk();
+  var o=document.createElement('div'); o.id='askov'; o.className='dayov askov';
+  o.onclick=function(ev){ if(ev.target===o) closeAsk(); };
+  o.innerHTML='<div class="daypop fxform"><div class="dph"><b>'+title+'</b><button onclick="closeAsk()">✕</button></div>'+body+
+    (btns?'<div class="askbtn">'+btns+'</div>':'')+'</div>';
+  document.body.appendChild(o);
+}
+function hnNodePop(k,i){
+  var n=hnNodes(k)[i],ci=hnIdx(k,hnO.st.cur[k]);
+  var b='<div style="font-size:14px;line-height:1.6"><div><b>넘어가는 기준</b><br>'+esc(n.ok)+'</div><div class="hn-sm">목표 시기 '+esc(n.when)+'</div>'+
+    (n.play.length?'<div style="margin-top:8px"><b>놀이</b><br>'+n.play.map(function(x){ return '· '+esc(x); }).join('<br>')+'</div>':'')+
+    (n.q.length?'<div style="margin-top:8px"><b>한 칸 위 질문</b><br>'+n.q.map(function(x){ return '· '+esc(x); }).join('<br>')+'</div>':'')+'</div>';
+  hnPop(hnArea(k).icon+' '+n.id+' '+esc(n.t),b,i===ci?'':
+    '<button class="blue" onclick="hnCall(this,\'hn_setCur\',[\''+k+'\',\''+n.id+'\'],\'지금 마디를 바꿨어요\')">여기를 지금 한 칸 위로</button>');
+}
+
+// ⑤ 교재
+function hnBooksHtml(){
+  var h='<div class="rc"><h3>📚 교재</h3>';
+  ['calc','think','eng','sci'].forEach(function(k){
+    var A=hnArea(k),mine=hnO.st.books.filter(function(b){ return b.area===k; });
+    var names=mine.map(function(b){ return b.name; }),next=(hnO.map.books[k]||[]).filter(function(n){ return names.indexOf(n)<0; })[0];
+    h+='<div class="hn-area"><h4>'+A.icon+' '+A.name+'</h4>';
+    mine.filter(function(b){ return !b.fin; }).forEach(function(b){
+      var qt=hnQuota(b),pct=Math.round(b.done/b.pages*100);
+      h+='<div class="hn-bk"><div class="nm">'+esc(b.name)+' <button class="hn-btn" style="float:right;padding:3px 9px" onclick="hnBookPop(\''+b.id+'\')">✏️</button></div>'+
+        '<div class="sub">'+b.done+'/'+b.pages+'쪽 · 끝낼 날 '+b.end+(A.days.length?' · 지금 하루 '+qt.q+'쪽':'')+'</div><div class="hn-bar"><i style="width:'+pct+'%"></i></div></div>';
+    });
+    var fin=mine.filter(function(b){ return b.fin; });
+    if(fin.length) h+='<div class="hn-sm" style="margin:6px 0">다 푼 책 ✔ '+fin.map(function(b){ return esc(b.name); }).join(' · ')+'</div>';
+    if(next&&!mine.some(function(b){ return !b.fin; })) h+='<div style="margin:6px 0"><button class="hn-btn" onclick="hnStartPop(\''+k+'\',\''+escAttr(next)+'\')">▶ 다음 교재 「'+esc(next)+'」 시작</button></div>';
+    else if(k==='eng'||k==='sci'||!next) h+='<div style="margin:6px 0"><button class="hn-btn" onclick="hnStartPop(\''+k+'\',\'\')">＋ 교재 추가</button></div>';
+    var alt=hnO.map.alt[k]||[];
+    if(alt.length) h+='<div class="hn-alt">후보 · '+alt.map(function(x){ return '<b>'+esc(x.n)+'</b> '+esc(x.d); }).join('<br>후보 · ')+'</div>';
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function hnStartPop(k,name){
+  var A=hnArea(k);
+  hnPop(A.icon+' 교재 시작',
+    '<label>교재 이름<input type="text" id="hnBn" value="'+escAttr(name)+'"></label>'+
+    '<label>총 쪽수<input type="number" inputmode="numeric" id="hnBp" placeholder="책 뒤쪽 마지막 쪽 번호"></label>'+
+    '<label>끝낼 날<input type="date" id="hnBe" value="'+hnAdd(hnToday(),A.days.length>1?42:56)+'"></label>'+
+    '<div class="hn-sm">'+(A.days.length?'공부 요일: '+A.days.map(function(d){ return DOW[d]; }).join('·')+' · 하루 분량은 자동 계산':'공부 요일 없음 · 진도만 기록')+'</div>',
+    '<button class="blue" onclick="hnCall(this,\'hn_bookStart\',[{area:\''+k+'\',name:document.getElementById(\'hnBn\').value,pages:document.getElementById(\'hnBp\').value,end:document.getElementById(\'hnBe\').value}],\'시작했어요\')">시작</button>');
+}
+function hnBookPop(id){
+  var b=hnO.st.books.filter(function(x){ return x.id===id; })[0];
+  hnPop('✏️ '+esc(b.name),
+    '<label>교재 이름<input type="text" id="hnBn" value="'+escAttr(b.name)+'"></label>'+
+    '<label>지금까지 푼 쪽<input type="number" inputmode="numeric" id="hnBd" value="'+b.done+'"></label>'+
+    '<label>총 쪽수<input type="number" inputmode="numeric" id="hnBp" value="'+b.pages+'"></label>'+
+    '<label>끝낼 날<input type="date" id="hnBe" value="'+b.end+'"></label>',
+    '<button class="red" onclick="if(confirm(\'이 교재와 기록을 지울까요?\'))hnCall(this,\'hn_bookDel\',[\''+id+'\'],\'지웠어요\')">삭제</button>'+
+    '<button class="blue" onclick="hnCall(this,\'hn_bookEdit\',[{id:\''+id+'\',name:document.getElementById(\'hnBn\').value,done:document.getElementById(\'hnBd\').value,pages:document.getElementById(\'hnBp\').value,end:document.getElementById(\'hnBe\').value}],\'저장했어요\')">저장</button>');
+}
+
+// ⑥ 아빠 수련 카드 — 주마다 하나가 맨 위
+function hnCoachHtml(){
+  var c=hnO.map.coach,w=Math.floor(Date.now()/(7*86400000))%c.length;
+  var list=c.slice(w).concat(c.slice(0,w));
+  return '<div class="rc"><h3>🥋 아빠 수련</h3>'+list.map(function(x,i){
+    return '<div class="hn-coach">'+(i===0?'⭐ <b>이번 주</b> · ':'')+'<b>'+esc(x.t)+'</b><br>'+esc(x.b)+'</div>';
+  }).join('')+'</div>';
 }
 </script>
 </body></html>

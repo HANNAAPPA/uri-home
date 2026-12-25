@@ -9,7 +9,7 @@
   var API = 'https://script.google.com/macros/s/AKfycbxDovFHJD8ZQh832DTE-J1Uhj71N0Q1mDap4EUOlfKJPsQIMMcSZ2HRZG-n7gap0lRCvA/exec';
   var KEY = 'hk_key';
   var READ = { getData:1, getChildSchedule:1, getHomeData:1, getRealEstate:1, pf_data:1, getTrip:1,
-               sell_data:1, div_data:1, hist_data:1, eng_data:1 };
+               sell_data:1, div_data:1, hist_data:1, eng_data:1, hn_data:1 };
   var QUIET = { eng_logSay:1 };
 
   // 기기 등록: 등록 링크(#k=…)로 열면 키를 저장하고 주소창에서 바로 지운다
